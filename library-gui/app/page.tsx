@@ -2,7 +2,6 @@ import { db } from '@/lib/db';
 import ReturnButton from '@/components/ReturnButton';
 
 export default async function LibraryHome() {
-  // Stats Query: Counts active loans and sums the Amount_Due from the FINES table
   const [stats]: any = await db.execute(`
     SELECT 
       (SELECT COUNT(*) FROM TRANSACTIONS WHERE Return_Date IS NULL) as active_loans,

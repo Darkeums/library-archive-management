@@ -1,12 +1,10 @@
 import { db } from '@/lib/db';
 
-// Forces the page to fetch fresh data from MySQL on every visit 
-// This ensures new fines show up immediately after a book is returned
+
 export const dynamic = 'force-dynamic';
 
 export default async function FinesPage() {
-  // 1. Fetch fines joined with student data to get the Debtor IDs
-  // Uses 'Amount_Due' to match your specific SQL schema
+  
   const [fines]: any = await db.execute(`
     SELECT F.Fine_ID, F.Borrow_ID, F.Amount_Due, S.Student_ID
     FROM FINES F
@@ -15,7 +13,6 @@ export default async function FinesPage() {
     ORDER BY F.Fine_ID DESC
   `);
 
-  // 2. Calculate the Cumulative Library Debt for the header stat
   const totalFines = fines.reduce((sum: number, fine: any) => sum + Number(fine.Amount_Due), 0);
 
   return (

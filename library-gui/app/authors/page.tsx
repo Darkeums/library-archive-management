@@ -1,7 +1,6 @@
 import { db } from '@/lib/db';
 
 export default async function AuthorsPage() {
-  // Querying the specific columns seen in your MySQL Workbench
   const [authors]: any = await db.execute('SELECT Author_ID, First_Name, Last_Name, Nationality FROM AUTHOR ORDER BY First_Name ASC');
 
   return (

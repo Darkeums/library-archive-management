@@ -8,7 +8,6 @@ export default async function BooksPage({
 }) {
   const query = (await searchParams)?.query || '';
 
-  // Updated SQL to use 'Year_Published' from your screenshot
   const [books]: any = await db.execute(
     `SELECT Book_ID, Title, Genre, Year_Published 
      FROM BOOK 

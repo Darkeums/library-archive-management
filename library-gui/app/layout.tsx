@@ -1,7 +1,6 @@
 import './globals.css';
 import type { Metadata } from "next";
 
-// This sets the name of the tab in your browser
 export const metadata: Metadata = {
   title: "Vintage Library Archives",
   description: "Senior Project 2026 - Library Management System",
